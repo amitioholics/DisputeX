@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════
+   DisputeX — Premium FinTech Design System
+   Inspired by: Stripe, Mercury, Wise, Revolut
+   ═══════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FC;
+  --bg-tertiary: #F1F3F9;
+  --bg-sidebar: #0C111D;
+
+  /* Text */
+  --text-primary: #0C111D;
+  --text-secondary: #475467;
+  --text-tertiary: #98A2B3;
+  --text-on-dark: #F5F5F6;
+
+  /* Brand — Indigo (Stripe-inspired) */
+  --brand-50: #EEF4FF;
+  --brand-100: #E0EAFF;
+  --brand-200: #C7D7FE;
+  --brand-400: #8098F9;
+  --brand-500: #6172F3;
+  --brand-600: #444CE7;
+  --brand-700: #3538CD;
+  --brand-900: #2D3282;
+
+  /* Success — Emerald */
+  --success-50: #ECFDF3;
+  --success-500: #12B76A;
+  --success-700: #027A48;
+
+  /* Warning — Amber */
+  --warning-50: #FFFAEB;
+  --warning-500: #F79009;
+  --warning-700: #B54708;
+
+  /* Error — Rose */
+  --error-50: #FEF3F2;
+  --error-500: #F04438;
+  --error-700: #B42318;
+
+  /* Borders */
+  --border-primary: #E4E7EC;
+  --border-secondary: #EAECF0;
+  --border-brand: #C7D7FE;
+
+  /* Shadows — Stripe-quality depth */
+  --shadow-xs: 0px 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0px 1px 3px rgba(16, 24, 40, 0.1), 0px 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08), 0px 8px 8px -4px rgba(16, 24, 40, 0.03);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══ Card System — Clean Stripe-style ═══ */
+.card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-brand);
+}
+
+.card-elevated {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Legacy glass-panel class → maps to card now */
+.glass-panel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-panel:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-panel-elevated {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+}
+
+/* ═══ Material Symbols ═══ */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* ═══ Status Badges — Premium pill style ═══ */
+.badge-pending {
+  background: var(--warning-50);
+  border: 1px solid #FEC84B;
+  color: var(--warning-700);
+  font-weight: 500;
+}
+
+.badge-resolved {
+  background: var(--success-50);
+  border: 1px solid #6CE9A6;
+  color: var(--success-700);
+  font-weight: 500;
+}
+
+.badge-escalated {
+  background: var(--error-50);
+  border: 1px solid #FDA29B;
+  color: var(--error-700);
+  font-weight: 500;
+}
+
+.badge-investigating {
+  background: var(--brand-50);
+  border: 1px solid var(--border-brand);
+  color: var(--brand-700);
+  font-weight: 500;
+}
+
+/* ═══ CTA Button — Stripe gradient ═══ */
+.btn-cta {
+  background: linear-gradient(180deg, #6172F3 0%, #444CE7 100%);
+  box-shadow: 0px 1px 2px rgba(16, 24, 40, 0.05), 0px 0px 0px 1px #444CE7, inset 0px -2px 0px rgba(0, 0, 0, 0.1), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.12);
+  color: white;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.btn-cta:hover {
+  background: linear-gradient(180deg, #717BF4 0%, #535AF2 100%);
+  box-shadow: 0px 1px 3px rgba(16, 24, 40, 0.1), 0px 0px 0px 1px #444CE7, inset 0px -2px 0px rgba(0, 0, 0, 0.1), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-cta:active {
+  transform: translateY(0);
+  box-shadow: 0px 0px 0px 1px #444CE7, inset 0px 2px 0px rgba(0, 0, 0, 0.06);
+}
+
+/* ═══ Secondary Button ═══ */
+.btn-secondary {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+  border-color: #D0D5DD;
+  color: var(--text-primary);
+}
+
+/* ═══ Metric Card accent lines ═══ */
+.metric-accent-indigo {
+  border-left: 3px solid var(--brand-500);
+}
+
+.metric-accent-emerald {
+  border-left: 3px solid var(--success-500);
+}
+
+.metric-accent-amber {
+  border-left: 3px solid var(--warning-500);
+}
+
+.metric-accent-rose {
+  border-left: 3px solid var(--error-500);
+}
+
+/* ═══ Data Table — Mercury style ═══ */
+.table-row-hover:hover {
+  background: var(--bg-secondary);
+}
+
+/* ═══ Scrollbar — Subtle ═══ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D0D5DD; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #98A2B3; }
+
+/* ═══ Focus ring — Accessible ═══ */
+:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+/* ═══ Sidebar dark theme (remains dark for contrast) ═══ */
+.sidebar-dark {
+  background: linear-gradient(180deg, #0C111D 0%, #101828 100%);
 }
